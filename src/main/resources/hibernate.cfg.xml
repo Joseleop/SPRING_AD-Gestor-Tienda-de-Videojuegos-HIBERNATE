@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
 <hibernate-configuration>
     <session-factory>
         <!--  ===== Conexión a la base de datos =====  -->
@@ -7,15 +10,9 @@
         <property name="hibernate.connection.username">tiendaVideojuegos_user</property>
         <property name="hibernate.connection.password">master1234</property>
 
-        <!--  ===== Ver en consola el SQL que genera Hibernate =====  -->
         <property name="show_sql">true</property>
         <property name="hibernate.format_sql">true</property>
-        <!--  ===== Esquema de la BD =====
-                     No ponemos hibernate.hbm2ddl.auto porque la tabla ya la crea el script hibernate.sql
-                     (y hibernateUser solo tiene permisos SELECT/INSERT/UPDATE/DELETE, no puede crear tablas).
-                     CAMBIO respecto al temario: allí usa "create", que BORRA la tabla en cada ejecución.  -->
-        <!--  ===== Clases mapeadas con anotaciones =====
-                     Con anotaciones se usa class="..." (con XML se usaría resource="....hbm.xml")  -->
-        <!-- <mapping class="es.studium.videojuegos.Videojuegos"/> -->
+
+        <mapping class="es.studium.videojuegos.modelo.Videojuego"/>
     </session-factory>
 </hibernate-configuration>
