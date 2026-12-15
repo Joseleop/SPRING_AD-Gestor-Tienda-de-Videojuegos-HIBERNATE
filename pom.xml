@@ -20,14 +20,14 @@
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
-            <version>9.1.0</version>
+            <version>26.10.0</version>
         </dependency>
         <!--  Hibernate ORM  -->
         <!--  https://mvnrepository.com/artifact/org.hibernate.orm/hibernate-core  -->
         <dependency>
             <groupId>org.hibernate.orm</groupId>
             <artifactId>hibernate-core</artifactId>
-            <version>6.6.22.Final</version>
+            <version>7.4.18.Final</version>
         </dependency>
     </dependencies>
 </project>
