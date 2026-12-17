@@ -31,6 +31,10 @@ public class Modelo {
         return videojuegoDAO.actualizarVideojuego(juego);
     }
 
+    public boolean eliminarVideojuego(int id) throws DAOException{
+        return videojuegoDAO.eliminarVideojuego(id);
+    }
+
     // [CLAUDE] AÑADIDO: cierra Hibernate (la SessionFactory) y libera las conexiones.
     // Se llama UNA vez, al terminar el programa. Ahora lo llama Main;
     // más adelante lo llamará el controlador al salir / cerrar la ventana.

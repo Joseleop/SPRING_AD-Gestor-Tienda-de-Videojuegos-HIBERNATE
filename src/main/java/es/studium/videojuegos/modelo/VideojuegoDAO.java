@@ -42,4 +42,18 @@ public class VideojuegoDAO {
         session.close();
         return true;
     }
+
+    boolean eliminarVideojuego(int id) throws DAOException{
+        Session session = HibernateUtil.abrirSession();
+        Transaction transaction = session.beginTransaction();
+        Videojuego juegoEncontrado = session.find(Videojuego.class, id);
+        if (juegoEncontrado == null){
+            session.close();
+            return false;
+        }
+        session.remove(juegoEncontrado);
+        transaction.commit();
+        session.close();
+        return true;
+    }
 }

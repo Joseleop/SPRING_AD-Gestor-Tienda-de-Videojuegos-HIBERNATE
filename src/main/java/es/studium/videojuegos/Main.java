@@ -41,6 +41,11 @@ public class Main {
         // Caso que no existe
         Videojuego fantasma = new Videojuego(9999, "No existo", "PC", 10.0);
         System.out.println("Actualizar id 9999: " + modelo.actualizarVideojuego(fantasma)); // false
+
+        // PRUEBA ELIMINAR (temporal)
+        System.out.println("Eliminar el insertado: " + modelo.eliminarVideojuego(nuevo.getIdVideojuego())); // true
+        System.out.println("Eliminar id 9999:      " + modelo.eliminarVideojuego(9999));                    // false
+
         modelo.cerrar();
     }
 }
