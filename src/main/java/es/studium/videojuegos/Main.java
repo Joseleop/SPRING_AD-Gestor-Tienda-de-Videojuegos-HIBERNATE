@@ -1,17 +1,32 @@
 package es.studium.videojuegos;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+import es.studium.videojuegos.controlador.Controlador;
+import es.studium.videojuegos.excepciones.DatosException;
+import es.studium.videojuegos.modelo.Modelo;
+import es.studium.videojuegos.vista.Vista;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+public class Main {
+    static void main() throws DatosException {
+        /*
+        try {
+            Vista vista = new Vista();
+            Modelo modelo = new Modelo();
+
+            new Controlador(vista, modelo);
+
         }
+        catch (Exception e){
+            System.out.println("Se ha producido un error interno");
+        }*/
+
+        // [CLAUDE] CAMBIADO: antes era "new Modelo().listarVideojuegos();"
+        // Guardamos el modelo en una variable para poder usarlo varias veces y cerrarlo al final.
+        Modelo modelo = new Modelo();                      // se queda: main seguirá creando el modelo
+
+        // [CLAUDE] AÑADIDO (TEMPORAL): imprime la lista. Luego lo hará la vista a través del controlador.
+        System.out.println(modelo.listarVideojuegos().toString());
+
+        // [CLAUDE] AÑADIDO: cierra Hibernate al terminar. Luego se moverá al controlador.
+        modelo.cerrar();
     }
 }
