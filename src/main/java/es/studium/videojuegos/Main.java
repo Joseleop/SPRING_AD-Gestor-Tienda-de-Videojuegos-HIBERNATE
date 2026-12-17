@@ -32,6 +32,15 @@ public class Main {
         System.out.println("Buscar id existente: " + modelo.buscarVideojuegoPorID(nuevo.getIdVideojuego()));
         System.out.println("Buscar id 9999:      " + modelo.buscarVideojuegoPorID(9999));   // debe salir null
         // [CLAUDE] AÑADIDO: cierra Hibernate al terminar. Luego se moverá al controlador.
+
+        // PRUEBA ACTUALIZAR (temporal): subimos el Zelda (id 1) a 99.99
+        Videojuego zelda = modelo.buscarVideojuegoPorID(1);
+        zelda.setPrecio(99.99);
+        System.out.println("Actualizar id 1:    " + modelo.actualizarVideojuego(zelda));   // true
+
+        // Caso que no existe
+        Videojuego fantasma = new Videojuego(9999, "No existo", "PC", 10.0);
+        System.out.println("Actualizar id 9999: " + modelo.actualizarVideojuego(fantasma)); // false
         modelo.cerrar();
     }
 }

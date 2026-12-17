@@ -30,4 +30,16 @@ public class VideojuegoDAO {
         session.close();
         return juegoEncontrado;
     }
+
+    boolean actualizarVideojuego(Videojuego juego) throws DAOException{
+        if (buscarVideojuegoPorID(juego.getIdVideojuego()) == null){
+            return false;
+        }
+        Session session = HibernateUtil.abrirSession();
+        Transaction transaction = session.beginTransaction();
+        session.merge(juego);
+        transaction.commit();
+        session.close();
+        return true;
+    }
 }
