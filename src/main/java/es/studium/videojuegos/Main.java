@@ -2,6 +2,7 @@ package es.studium.videojuegos;
 
 import es.studium.videojuegos.excepciones.DAOException;
 import es.studium.videojuegos.modelo.Modelo;
+import es.studium.videojuegos.modelo.Videojuego;
 
 public class Main {
     static void main() throws DAOException {
@@ -21,8 +22,11 @@ public class Main {
         // Guardamos el modelo en una variable para poder usarlo varias veces y cerrarlo al final.
         Modelo modelo = new Modelo();                      // se queda: main seguirá creando el modelo
 
-        // [CLAUDE] AÑADIDO (TEMPORAL): imprime la lista. Luego lo hará la vista a través del controlador.
-        System.out.println(modelo.listarVideojuegos().toString());
+        // PRUEBA INSERTAR (temporal): juego nuevo con precio 99.99, como pide el enunciado
+        Videojuego nuevo = new Videojuego("Super Mario Galaxy 3", "Nintendo Switch 2", 99.99); // sin id: lo pone MySQL
+        System.out.println("Antes de insertar:   " + nuevo);   // idVideojuego=0
+        modelo.insertarVideojuego(nuevo);
+        System.out.println("Después de insertar: " + nuevo);   // ya tiene el id que asignó MySQL        System.out.println(modelo.listarVideojuegos().toString());
 
         // [CLAUDE] AÑADIDO: cierra Hibernate al terminar. Luego se moverá al controlador.
         modelo.cerrar();

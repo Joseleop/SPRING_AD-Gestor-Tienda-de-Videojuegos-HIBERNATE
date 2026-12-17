@@ -2,15 +2,25 @@ package es.studium.videojuegos.modelo;
 
 import es.studium.videojuegos.excepciones.DAOException;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 
 import java.util.List;
 
 public class VideojuegoDAO {
-    public List<Videojuego> listarVideojuegos() throws DAOException {
+    List<Videojuego> listarVideojuegos() throws DAOException {
         Session session = HibernateUtil.abrirSession();
         String consulta = "FROM Videojuego";
         List<Videojuego> listaDeVideojuegos = session.createQuery(consulta, Videojuego.class).list();
         session.close();
         return listaDeVideojuegos;
+    }
+
+    void insertarVideojuego(Videojuego juego) throws DAOException {
+        Session session = HibernateUtil.abrirSession();
+        Transaction transaction = session.beginTransaction();
+        session.persist(juego);
+        transaction.commit();
+        session.close();
+
     }
 }
