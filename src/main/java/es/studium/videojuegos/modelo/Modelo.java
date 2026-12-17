@@ -23,6 +23,10 @@ public class Modelo {
         videojuegoDAO.insertarVideojuego(juego);
     }
 
+    public Videojuego buscarVideojuegoPorID(int id) throws DAOException {
+        return videojuegoDAO.buscarVideojuegoPorID(id);
+    }
+
     // [CLAUDE] AÑADIDO: cierra Hibernate (la SessionFactory) y libera las conexiones.
     // Se llama UNA vez, al terminar el programa. Ahora lo llama Main;
     // más adelante lo llamará el controlador al salir / cerrar la ventana.

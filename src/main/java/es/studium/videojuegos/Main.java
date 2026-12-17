@@ -28,6 +28,9 @@ public class Main {
         modelo.insertarVideojuego(nuevo);
         System.out.println("Después de insertar: " + nuevo);   // ya tiene el id que asignó MySQL        System.out.println(modelo.listarVideojuegos().toString());
 
+        // PRUEBA BUSCAR (temporal)
+        System.out.println("Buscar id existente: " + modelo.buscarVideojuegoPorID(nuevo.getIdVideojuego()));
+        System.out.println("Buscar id 9999:      " + modelo.buscarVideojuegoPorID(9999));   // debe salir null
         // [CLAUDE] AÑADIDO: cierra Hibernate al terminar. Luego se moverá al controlador.
         modelo.cerrar();
     }

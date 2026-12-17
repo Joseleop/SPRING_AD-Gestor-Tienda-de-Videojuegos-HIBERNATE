@@ -23,4 +23,11 @@ public class VideojuegoDAO {
         session.close();
 
     }
+
+    Videojuego buscarVideojuegoPorID(int id) throws DAOException{
+        Session session = HibernateUtil.abrirSession();
+        Videojuego juegoEncontrado = session.find(Videojuego.class, id);
+        session.close();
+        return juegoEncontrado;
+    }
 }
