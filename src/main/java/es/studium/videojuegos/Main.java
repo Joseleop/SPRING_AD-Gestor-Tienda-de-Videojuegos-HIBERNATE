@@ -1,12 +1,10 @@
 package es.studium.videojuegos;
 
-import es.studium.videojuegos.controlador.Controlador;
-import es.studium.videojuegos.excepciones.DatosException;
+import es.studium.videojuegos.excepciones.DAOException;
 import es.studium.videojuegos.modelo.Modelo;
-import es.studium.videojuegos.vista.Vista;
 
 public class Main {
-    static void main() throws DatosException {
+    static void main() throws DAOException {
         /*
         try {
             Vista vista = new Vista();

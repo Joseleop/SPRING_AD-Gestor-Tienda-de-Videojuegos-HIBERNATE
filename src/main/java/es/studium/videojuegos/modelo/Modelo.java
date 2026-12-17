@@ -1,13 +1,13 @@
 package es.studium.videojuegos.modelo;
 
-import es.studium.videojuegos.excepciones.DatosException;
+import es.studium.videojuegos.excepciones.DAOException;
 
 import java.util.List;
 
 public class Modelo {
     private final VideojuegoDAO videojuegoDAO;
 
-    public Modelo() throws DatosException {
+    public Modelo() throws DAOException {
         HibernateUtil.iniciarFactory();
         this.videojuegoDAO = new VideojuegoDAO();
         // [CLAUDE] QUITADO: HibernateUtil.cerrarFactory();
@@ -15,7 +15,7 @@ public class Modelo {
         // Ahora se cierra al final del programa con el método cerrar() de abajo.
     }
 
-    public List<Videojuego> listarVideojuegos() throws DatosException {
+    public List<Videojuego> listarVideojuegos() throws DAOException {
         return videojuegoDAO.listarVideojuegos();
     }
 

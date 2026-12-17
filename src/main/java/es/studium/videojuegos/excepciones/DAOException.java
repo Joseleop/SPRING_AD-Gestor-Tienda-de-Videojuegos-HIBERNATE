@@ -1,12 +1,12 @@
 package es.studium.videojuegos.excepciones;
 
-public class DatosException extends Exception {
-    public DatosException(String message) {
+public class DAOException extends Exception {
+    public DAOException(String message) {
         super(message);
     }
 
     /** Error con un mensaje claro + la excepción original que lo provocó. */
-    public DatosException(String mensaje, Throwable causa) {
+    public DAOException(String mensaje, Throwable causa) {
         super(mensaje, causa);
     }
 }
