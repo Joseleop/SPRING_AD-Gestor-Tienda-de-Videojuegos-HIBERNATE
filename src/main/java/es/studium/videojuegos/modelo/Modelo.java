@@ -1,6 +1,7 @@
 package es.studium.videojuegos.modelo;
 
 import es.studium.videojuegos.excepciones.DAOException;
+import es.studium.videojuegos.excepciones.DataValidationException;
 
 import java.util.List;
 
@@ -19,19 +20,24 @@ public class Modelo {
         return videojuegoDAO.listarVideojuegos();
     }
 
-    public void insertarVideojuego(Videojuego juego) throws DAOException{
+    public void insertarVideojuego(Videojuego juego) throws DAOException, DataValidationException {
+        ValidadorVideojuego.validarVideojuego(juego);
         videojuegoDAO.insertarVideojuego(juego);
     }
 
-    public Videojuego buscarVideojuegoPorID(int id) throws DAOException {
+    public Videojuego buscarVideojuegoPorID(int id) throws DAOException, DataValidationException {
+        ValidadorVideojuego.validarID(id);
         return videojuegoDAO.buscarVideojuegoPorID(id);
     }
 
-    public boolean actualizarVideojuego(Videojuego juego) throws DAOException {
+    public boolean actualizarVideojuego(Videojuego juego) throws DAOException, DataValidationException {
+        ValidadorVideojuego.validarVideojuego(juego);
+        ValidadorVideojuego.validarID(juego.getIdVideojuego());
         return videojuegoDAO.actualizarVideojuego(juego);
     }
 
-    public boolean eliminarVideojuego(int id) throws DAOException{
+    public boolean eliminarVideojuego(int id) throws DAOException, DataValidationException {
+        ValidadorVideojuego.validarID(id);
         return videojuegoDAO.eliminarVideojuego(id);
     }
 
